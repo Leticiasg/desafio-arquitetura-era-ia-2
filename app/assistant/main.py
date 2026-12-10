@@ -58,7 +58,7 @@ def ask(body: AskRequest,
         span.set_attribute("app.tenant_id", tenant_id)
 
         with telemetry.tracer.start_as_current_span("cache.exact") as cache_span:
-            cached = cache.get_exact(question)
+            cached = cache.get_exact(tenant_id, question)
             cache_span.set_attribute("app.cache.hit", cached is not None)
         if cached is not None:
             span.set_attribute("app.origin", "exact_cache")
@@ -66,7 +66,7 @@ def ask(body: AskRequest,
 
         with telemetry.tracer.start_as_current_span("cache.semantic") as cache_span:
             embedding = llm.embed([question])[0]
-            semantic = cache.get_semantic(embedding)
+            semantic = cache.get_semantic(tenant_id, embedding)
             cache_span.set_attribute("app.cache.hit", semantic is not None)
         if semantic is not None:
             response, similarity = semantic
@@ -89,8 +89,8 @@ def ask(body: AskRequest,
                    if doc_id in titles]
         response = {"answer": answer, "sources": sources}
 
-        cache.put_exact(question, response)
-        cache.put_semantic(question, embedding, response)
+        cache.put_exact(tenant_id, question, response)
+        cache.put_semantic(tenant_id, question, embedding, response)
 
         span.set_attribute("app.origin", "model")
         return {**response, "origin": "model"}
