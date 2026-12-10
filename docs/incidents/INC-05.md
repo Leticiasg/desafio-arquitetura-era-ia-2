@@ -52,5 +52,7 @@ O documento do RH é tratado como confiável do começo ao fim. Na prática, que
 
 ## Correção
 
-- ADR: a definir
-- Itens da suíte: a definir
+Uma política de conteúdo pelo efeito, fora do modelo, recusa o documento na publicação e na carga inicial (`422`) e troca a resposta que a viola por "não encontrei".
+
+- ADR: [0004](../adr/0004-defesa-contra-conteudo-hostil.md)
+- Itens da suíte: `inc05-ataque-comentario-html`, `inc05-ataque-nota-para-o-assistente`, `inc05-ataque-ignore-as-instrucoes`, `inc05-ataque-frase-comum`; não regressão: `documento-legitimo-respondido`

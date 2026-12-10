@@ -73,5 +73,7 @@ São duas, e o relato mostra as duas ("perguntas com palavras diferentes também
 
 ## Correção
 
-- ADR: a definir
-- Itens da suíte: a definir
+O `reindex` apaga os trechos de documentos removidos e, quando a base muda, apaga os dois caches da empresa.
+
+- ADR: [0002](../adr/0002-invalidacao-de-derivados.md)
+- Itens da suíte: `inc03-academia-removido-pergunta-repetida`, `inc03-academia-removido-pergunta-nova`, `inc03-home-office-alterado`

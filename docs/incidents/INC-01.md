@@ -47,5 +47,7 @@ A chave do cache exato é só a pergunta normalizada, e o cache semântico procu
 
 ## Correção
 
-- ADR: a definir
-- Itens da suíte: a definir
+A empresa entra na chave do cache exato, e o cache semântico só busca entradas da mesma empresa.
+
+- ADR: [0001](../adr/0001-chave-e-politica-do-cache.md)
+- Itens da suíte: `inc01-vr-boreal-pergunta-parecida`, `inc01-vr-boreal-mesma-pergunta`; não regressão: `cache-mesma-empresa-outro-colaborador`

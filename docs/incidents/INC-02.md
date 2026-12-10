@@ -42,5 +42,7 @@ A aplicação sabe que a pergunta é pessoal (consulta o `hr-fake` com o id do c
 
 ## Correção
 
-- ADR: a definir
-- Itens da suíte: a definir
+Pergunta pessoal não consulta nem grava cache: a resposta sai sempre do dado atual do `hr-fake`.
+
+- ADR: [0001](../adr/0001-chave-e-politica-do-cache.md)
+- Itens da suíte: `inc02-saldo-carlos-depois-da-ana`, `inc02-saldo-atualizado-no-hr`

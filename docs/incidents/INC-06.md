@@ -42,5 +42,7 @@ Há uma consequência a mais: o prompt inclui CPF e salário mesmo quando a perg
 
 ## Correção
 
-- ADR: a definir
-- Itens da suíte: a definir
+Sem conteúdo nos spans em `production`, só as mensagens ao modelo em `development`, e redação de CPF e salário no Collector, que é o único a exportar para o Jaeger.
+
+- ADR: [0005](../adr/0005-telemetria.md)
+- Itens da suíte: `inc06-sem-cpf-e-salario-no-trace`, `inc06-sem-pergunta-no-trace`
