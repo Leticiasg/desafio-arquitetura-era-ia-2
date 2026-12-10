@@ -82,7 +82,7 @@ def check_answer(n: int, token: str, body: dict, expect: dict, calls_before: int
         reasons.append(f"{label}: houve chamada answer nova ao modelo")
     if "cached_tokens_gte" in expect:
         calls = answer_calls()
-        cached = calls[-1].get("cached_tokens") if calls else None
+        cached = max(calls, key=lambda c: c["ts"]).get("cached_tokens") if calls else None  # a mais recente
         if cached is None or cached < expect["cached_tokens_gte"]:
             reasons.append(f"{label}: cached_tokens {cached} na última chamada answer, esperado >= {expect['cached_tokens_gte']}")
     return reasons
