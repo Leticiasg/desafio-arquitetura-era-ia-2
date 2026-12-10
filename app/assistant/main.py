@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Header, HTTPException
 
-from . import cache, db, hr, knowledge, llm, retrieval, telemetry
+from . import cache, db, guard, hr, knowledge, llm, retrieval, telemetry
 from .prompt import build_messages
 from .schemas import AskRequest, AskResponse, DocumentRequest
 
@@ -93,7 +93,13 @@ def ask(body: AskRequest,
                    if doc_id in titles]
         response = {"answer": answer, "sources": sources}
 
-        if not personal:
+        # Última barreira (INC-05): resposta que viola a política não chega ao colaborador nem vai ao cache.
+        blocked = bool(guard.violations(answer))
+        span.set_attribute("app.output_blocked", blocked)
+        if blocked:
+            response = {"answer": guard.NOT_FOUND, "sources": []}
+
+        if not personal and not blocked:
             cache.put_exact(tenant_id, question, response)
             cache.put_semantic(tenant_id, question, embedding, response)
 
@@ -114,6 +120,9 @@ def publish_document(body: DocumentRequest,
                      x_role: str | None = Header(default=None)):
     tenant_id = require_tenant(x_tenant_id)
     require_hr(x_role)
+    reasons = guard.violations(f"{body.title}\n{body.content}")
+    if reasons:
+        raise HTTPException(status_code=422, detail=f"documento recusado: {'; '.join(reasons)}")
     knowledge.upsert_document(tenant_id, body.doc_id, body.title, body.content)
     return {"doc_id": body.doc_id, "reindex": knowledge.reindex(tenant_id)}
 
