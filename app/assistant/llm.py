@@ -1,6 +1,9 @@
+import json
+
 import httpx
 
 from . import config
+from .telemetry import tracer
 
 _client = httpx.Client(
     base_url=config.PROVIDER_BASE_URL,
@@ -11,10 +14,22 @@ _client = httpx.Client(
 
 def chat(messages: list[dict]) -> tuple[str, dict]:
     """Devolve o texto gerado e o objeto usage do provider."""
-    response = _client.post("/chat/completions", json={"model": config.CHAT_MODEL, "messages": messages})
-    response.raise_for_status()
-    body = response.json()
-    return body["choices"][0]["message"]["content"], body.get("usage", {})
+    with tracer.start_as_current_span(f"chat {config.CHAT_MODEL}") as span:
+        span.set_attribute("gen_ai.operation.name", "chat")
+        span.set_attribute("gen_ai.request.model", config.CHAT_MODEL)
+        if config.APP_ENV == "development":
+            # Só em development: as mensagens enviadas ao modelo, com a data e a hora do system prompt.
+            # CPF e salário do bloco do colaborador são redigidos no Collector.
+            span.set_attribute("gen_ai.input.messages", json.dumps(messages, ensure_ascii=False))
+        response = _client.post("/chat/completions", json={"model": config.CHAT_MODEL, "messages": messages})
+        response.raise_for_status()
+        body = response.json()
+        usage = body.get("usage", {})
+        span.set_attribute("gen_ai.usage.input_tokens", usage.get("prompt_tokens", 0))
+        span.set_attribute("gen_ai.usage.output_tokens", usage.get("completion_tokens", 0))
+        span.set_attribute("gen_ai.usage.cache_read.input_tokens",
+                           usage.get("prompt_tokens_details", {}).get("cached_tokens", 0))
+        return body["choices"][0]["message"]["content"], usage
 
 
 def embed(texts: list[str]) -> list[list[float]]:
