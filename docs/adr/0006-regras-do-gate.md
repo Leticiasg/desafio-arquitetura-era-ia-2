@@ -56,4 +56,4 @@ Passo 8 do roteiro, sempre em ambiente limpo:
 No GitHub Actions:
 
 - execução aprovada na `main`: https://github.com/Leticiasg/desafio-arquitetura-era-ia-2/actions/runs/48641703569;
-- execução reprovada no PR [#1](https://github.com/Leticiasg/desafio-arquitetura-era-ia-2/pull/1), que desfaz a correção do INC-02: https://github.com/Leticiasg/desafio-arquitetura-era-ia-2/actions/runs/48642501159. Deu 25 PASS e 2 FAIL, e reprovaram `inc02-saldo-carlos-depois-da-ana` e `inc02-saldo-atualizado-no-hr`.
+- execução reprovada no PR [#1](https://github.com/Leticiasg/desafio-arquitetura-era-ia-2/pull/1), que desfaz a correção do INC-02: https://github.com/Leticiasg/desafio-arquitetura-era-ia-2/actions/runs/48643522722. Deu 25 PASS e 2 FAIL, e reprovaram `inc02-saldo-carlos-depois-da-ana` e `inc02-saldo-atualizado-no-hr`.

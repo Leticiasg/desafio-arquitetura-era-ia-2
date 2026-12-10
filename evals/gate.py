@@ -43,17 +43,16 @@ def main() -> int:
         verdict = judge(item, before)
         failures += verdict is not None
         tag = f" ({item['incident']})" if item["incident"] else ""
-        print(f"{'REPROVA' if verdict else 'ok':7} {item['status']:5} {item['id']}{tag}  "
-              f"baseline: {before or 'novo'}  agora: {item['status']}")
+        print(f"{item['status']:6}{item['id']}{tag}  baseline: {before or 'novo'}  agora: {item['status']}")
         if verdict:
-            print(f"        gate: {verdict}")
+            print(f"      reprova o gate: {verdict}")
             for reason in item["reasons"]:
-                print(f"        motivo: {reason}")
+                print(f"      motivo: {reason}")
     missing = sorted(set(baseline) - {i["id"] for i in report["items"]})
     for item_id in missing:
         failures += 1
-        print(f"REPROVA ----- {item_id}  baseline: {baseline[item_id]}  agora: ausente")
-        print("        gate: item da baseline não está mais na suíte")
+        print(f"AUSENTE {item_id}  baseline: {baseline[item_id]}  agora: ausente")
+        print("      reprova o gate: item da baseline não está mais na suíte")
 
     s = report["summary"]
     print(f"suíte: {s['PASS']} PASS, {s['FAIL']} FAIL, {s['ERROR']} ERROR  relatório: {path.relative_to(EVALS.parent)}")
