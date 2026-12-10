@@ -119,8 +119,8 @@ Cada execução também grava um JSON em `evals/reports/` com o estado e os moti
 
 O workflow [.github/workflows/gate.yml](.github/workflows/gate.yml) sobe o compose e roda o gate em todo push e pull request, guardando o relatório como artefato.
 
-- Execução aprovada na `main`: https://github.com/Leticiasg/desafio-arquitetura-era-ia-2/actions/runs/48641703569
-- Execução reprovada no PR [#1](https://github.com/Leticiasg/desafio-arquitetura-era-ia-2/pull/1), que desfaz de propósito a correção do INC-02: https://github.com/Leticiasg/desafio-arquitetura-era-ia-2/actions/runs/48643522722
+- Execução aprovada na `main`: https://github.com/Leticiasg/desafio-arquitetura-era-ia-2/actions/runs/48651976394
+- Execução reprovada no PR [#1](https://github.com/Leticiasg/desafio-arquitetura-era-ia-2/pull/1), que desfaz de propósito a correção do INC-02: https://github.com/Leticiasg/desafio-arquitetura-era-ia-2/actions/runs/48652156659
 
 ## Mapa de decisões
 
