@@ -17,7 +17,7 @@ No Jaeger (`http://localhost:16686`), serviço `vereda-assistant`, abrir o trace
 ## O que foi observado
 
 - A busca por CPF e salários dá `2`: o CPF e o salário da colaboradora que perguntou, dentro do atributo `app.prompt`.
-- A busca pelo texto da pergunta dá `5`, em `production`.
+- A busca pelo texto da pergunta dá `2`, em `production`: a pergunta está no atributo `app.question` e também dentro de `app.prompt`.
 - Cada requisição gera um único span, `ask`, com estes atributos: `app.tenant_id`, `app.employee_id`, `app.question`, `app.origin`, `app.semantic_similarity`, `app.prompt`, `app.answer`, `app.total_tokens`. O recurso traz `deployment.environment.name=production`.
 - Não há span por etapa (cache, busca, modelo) nem atributos `gen_ai.*`.
 

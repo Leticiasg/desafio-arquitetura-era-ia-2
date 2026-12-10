@@ -9,7 +9,7 @@
 No [INC-06](../incidents/INC-06.md), a auditoria achou CPF e salário na telemetria. Na reprodução:
 
 - a busca do roteiro por CPF e salários no Jaeger deu 2, os dois dentro do atributo `app.prompt`;
-- a busca pela pergunta deu 5, em `production`;
+- a busca pela pergunta deu 2, em `production` (nos atributos `app.question` e `app.prompt`);
 - cada pergunta virava um único span `ask` com a pergunta, o prompt inteiro (com o bloco do colaborador) e a resposta;
 - a aplicação exportava direto para o Jaeger;
 - o `APP_ENV` estava fixo no `compose.yaml`.

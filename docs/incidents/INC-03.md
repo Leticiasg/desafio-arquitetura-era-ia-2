@@ -56,7 +56,7 @@ Na alteração o índice é atualizado; o que fica velho é a resposta guardada 
 
 ## Causa
 
-São duas, e o relato mostra as duas ("perguntas com palavras diferentes também recebem o valor antigo").
+São duas, e o relato mostra as duas ("Perguntas sobre academia feitas com palavras diferentes das que os colaboradores já tinham usado também recebem o valor antigo.").
 
 1. O índice não acompanha a remoção. `app/assistant/knowledge.py`, linhas 78 a 103: `reindex` percorre só os documentos que existem em `documents`. Para cada um, apaga e regrava os trechos se o hash mudou. Um documento removido não está mais nessa lista, então os trechos dele nunca são apagados:
 

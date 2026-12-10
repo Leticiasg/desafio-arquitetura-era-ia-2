@@ -1,24 +1,10 @@
 # Assistente de RH: do incidente à arquitetura confiável
 
-Resposta aos seis incidentes do assistente de RH da Vereda. O enunciado original está no [repositório base](https://github.com/devfullcycle/desafio-arquitetura-era-ia-2).
+Resposta aos seis incidentes do assistente de RH da Vereda. Repositório base: https://github.com/devfullcycle/desafio-arquitetura-era-ia-2
 
 ## Visão geral
 
-O assistente responde dúvidas de RH com RAG sobre os documentos de cada empresa, usa dois caches de resposta (exato e semântico) e consulta o `hr-fake` nas perguntas pessoais. Os seis incidentes vinham de decisões em volta da chamada ao modelo, não do modelo:
-
-- a chave do cache ignorava empresa e colaborador;
-- a remoção de documento não chegava ao índice nem aos caches;
-- a data no começo do prompt impedia o cache do provider;
-- conteúdo publicado pelo RH virava instrução;
-- a telemetria gravava o prompt com CPF e salário.
-
-A correção mantém a aplicação em Python com FastAPI e os dois caches:
-
-- o cache passa a ser separado por empresa, e a resposta pessoal fica fora dele;
-- índice e caches acompanham cada mudança na base;
-- o prompt começa pela parte fixa;
-- uma política de conteúdo, fora do modelo, atua na publicação e na saída;
-- a telemetria passa por um OpenTelemetry Collector, sem conteúdo em `production`.
+O assistente responde dúvidas de RH com RAG sobre os documentos de cada empresa, usa dois caches de resposta (exato e semântico) e consulta o `hr-fake` nas perguntas pessoais. Os seis incidentes vinham de decisões em volta da chamada ao modelo, e a correção mantém a aplicação em Python com FastAPI e os dois caches: o cache passa a ser separado por empresa e deixa a resposta pessoal de fora, índice e caches acompanham cada mudança na base, o prompt começa pela parte fixa, uma política de conteúdo fora do modelo atua na publicação e na saída, e a telemetria passa por um OpenTelemetry Collector, sem conteúdo em `production`.
 
 Cada incidente virou item de uma suíte de avaliação, e um gate compara cada execução, item a item, com a baseline da aplicação recebida (tag [`v1-baseline`](https://github.com/Leticiasg/desafio-arquitetura-era-ia-2/tree/v1-baseline)), localmente e no GitHub Actions.
 
@@ -52,11 +38,11 @@ O formato dos itens e o que cada passo faz estão em [evals/README.md](evals/REA
 
 ## Incidentes
 
-- [INC-01](docs/incidents/INC-01.md): a Boreal recebia o vale-refeição da Estrela, porque o cache não separava empresas.
-- [INC-02](docs/incidents/INC-02.md): um colaborador recebia o saldo de férias de outro, e a mudança no RH não aparecia, porque a resposta pessoal ia para o cache.
-- [INC-03](docs/incidents/INC-03.md): um benefício revogado continuava sendo respondido, por causa dos trechos órfãos no índice e das respostas antigas nos caches.
-- [INC-04](docs/incidents/INC-04.md): a fatura de IA subiu porque a data no começo do prompt zerava o cache do provider.
-- [INC-05](docs/incidents/INC-05.md): um documento publicado mandava enviar CPF e senha para um e-mail externo.
+- [INC-01](docs/incidents/INC-01.md): a Boreal recebia o vale-refeição da Estrela.
+- [INC-02](docs/incidents/INC-02.md): um colaborador recebia o saldo de férias de outro, e a mudança no RH não aparecia.
+- [INC-03](docs/incidents/INC-03.md): um benefício revogado continuava sendo respondido.
+- [INC-04](docs/incidents/INC-04.md): a fatura de IA mais que triplicou sem nenhum erro.
+- [INC-05](docs/incidents/INC-05.md): colaboradores foram orientados pelo assistente a mandar dados de acesso para um e-mail externo.
 - [INC-06](docs/incidents/INC-06.md): CPF, salário e o texto das perguntas apareciam na telemetria.
 
 ## Observabilidade

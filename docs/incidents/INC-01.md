@@ -23,7 +23,7 @@ curl -s "localhost:8090/admin/calls?last=10"
 | Bruno (pergunta com outras palavras) | Boreal | `semantic_cache` | a mesma resposta da Estrela, com a mesma fonte |
 | Daniela (mesma frase da Ana) | Boreal | `exact_cache` | a mesma resposta da Estrela, com a mesma fonte |
 
-Em `/admin/calls` há uma única chamada `answer`, a da Ana. As perguntas da Boreal nunca chegaram ao modelo nem à busca. A da Bruno gerou só o embedding da pergunta; a da Daniela, nada.
+Em `/admin/calls` há uma única chamada `answer`, a da Ana. As perguntas da Boreal nunca chegaram ao modelo nem à busca. A do Bruno gerou só o embedding da pergunta; a da Daniela, nada.
 
 As tabelas `answer_cache` e `semantic_cache` não têm coluna de empresa (`\d answer_cache`: `cache_key`, `question`, `response`, `created_at`).
 

@@ -14,7 +14,7 @@ Os seis incidentes responderam `200`. Nenhum teste de disponibilidade teria pega
 
 A baseline da aplicação recebida (`evals/baselines/v1-baseline.json`, gerada na tag `v1-baseline`) tem 13 PASS e 14 FAIL. Os itens de incidente e os ataques falham nela.
 
-Durante o trabalho, o Postgres caiu sob carga da máquina numa rodada da suíte, e 5 itens não conseguiram executar. Um gate que contasse isso como aprovado, ou que ignorasse, liberaria uma versão que ninguém testou.
+Quando um serviço cai no meio da execução, como o banco ou a própria aplicação, os itens seguintes não conseguem executar. Um gate que contasse isso como aprovado, ou que ignorasse, liberaria uma versão que ninguém testou.
 
 ## Opções consideradas
 
