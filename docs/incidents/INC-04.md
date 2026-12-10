@@ -39,5 +39,7 @@ O cache de prompt do provider é por prefixo exato da entrada. Desde a mudança 
 
 ## Correção
 
-- ADR: a definir
-- Itens da suíte: a definir
+O system prompt começa pela parte fixa e termina com a data e a hora.
+
+- ADR: [0003](../adr/0003-estrutura-do-prompt.md)
+- Itens da suíte: `inc04-prefixo-do-prompt-cacheado`
